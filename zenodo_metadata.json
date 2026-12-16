@@ -1,0 +1,37 @@
+{
+  "title": "Improved Lower Bounds for Rectangular Zarankiewicz Numbers z(m, n; 3, 3) with Lean 4 Kernel Certificates",
+  "upload_type": "dataset",
+  "description": "Explicit K_{3,3}-free binary matrices establishing four new rectangular lower bounds for Zarankiewicz numbers—z(13,19;3,3) >= 119, z(14,19;3,3) >= 127, z(14,20;3,3) >= 131, and z(16,19;3,3) >= 141—improving the August 2026 bounds of arXiv:2608.26603 by +1, +1, +5, and +5 edges respectively, plus a Lean 4 kernel-certified witness matching the exact optimum z(16,18;3,3) = 137 of Wei and Davies. Includes zero-dependency Python checkers, standalone zero-import Lean 4 kernel certificates (decide +kernel, axiom propext only), search code, and research note.",
+  "creators": [
+    {
+      "name": "Ramos, Andrew"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Zarankiewicz problem",
+    "extremal combinatorics",
+    "K_{3,3}-free bipartite graphs",
+    "Lean 4",
+    "formal verification",
+    "computer-assisted mathematics"
+  ],
+  "publication_date": "2026-12-15",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/bardly123jsbn/zarankiewicz-k33-records",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2605.01120",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.26603",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}
