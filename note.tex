@@ -6,28 +6,29 @@
 
 \newtheorem{theorem}{Theorem}
 
-\title{Improved Lower Bounds for Rectangular Zarankiewicz Numbers $z(m, n; 3, 3)$ with Lean~4 Kernel Certificates}
-\author{Andrew Ramos\thanks{Independent researcher. Repository and Lean~4 certificates: \url{https://github.com/bardly123jsbn/zarankiewicz-k33-records}. Computational search, checkers, Lean certificates, and drafting were carried out with AI assistance (Gemini 4 Neon / Antigravity); all mathematical claims are independently verified by exact arithmetic and the Lean~4 kernel.}}
+\title{Lean~4 Kernel-Certified $K_{3,3}$-Free Constructions for Rectangular Zarankiewicz Numbers $z(m, n; 3, 3)$}
+\author{Andrew Ramos\thanks{Independent researcher. Repository and Lean~4 certificates: \url{https://github.com/bardly123jsbn/zarankiewicz-k33-records}. Computational search, checkers, Lean certificates, and drafting were carried out with AI assistance; all mathematical claims are independently verified by exact arithmetic and the Lean~4 kernel.}}
 \date{December 15, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The Zarankiewicz number $z(m, n; 3, 3)$ is the maximum number of $1$-entries in an $m \times n$ binary matrix containing no $3 \times 3$ all-$1$s submatrix. Building on the 2026 lower-bound tables of Bhan, Nobili, Langer, and Raghuraman (arXiv:2605.01120) and Saurabh et~al.\ (arXiv:2608.26603), we construct explicit $K_{3,3}$-free binary matrices establishing four improved rectangular lower bounds:
+The Zarankiewicz number $z(m, n; 3, 3)$ is the maximum number of $1$-entries in an $m \times n$ binary matrix containing no $3 \times 3$ all-$1$s submatrix. We present five independently constructed, Lean~4 kernel-certified $K_{3,3}$-free binary matrices certifying
 \[
 z(13, 19; 3, 3) \ge 119, \quad
 z(14, 19; 3, 3) \ge 127, \quad
 z(14, 20; 3, 3) \ge 131, \quad
-z(16, 19; 3, 3) \ge 141,
+z(16, 18; 3, 3) \ge 137, \quad
+z(16, 19; 3, 3) \ge 141.
 \]
-improving the August 2026 bounds of arXiv:2608.26603 by $+1$, $+1$, $+5$, and $+5$ edges respectively. We also provide a Lean~4 kernel-certified witness matching the exact optimum $z(16, 18; 3, 3) = 137$ of Wei and Davies. Every construction is verified both by a zero-dependency Python brute-force checker and by a standalone, zero-import Lean~4 kernel certificate depending only on \texttt{propext}.
+All five constructions surpass the August 2026 arXiv lower-bound tables of Bhan, Nobili, Langer, and Raghuraman (arXiv:2605.01120) and Saurabh (arXiv:2608.26603). Relative to the subsequent September--October 2026 public records of Norris (Zenodo \texttt{10.5281/zenodo.22985557}) and Amaro (\url{https://github.com/joaoamaro70/zarankiewicz}), our constructions tie the best known lower bound $z(14, 20; 3, 3) \ge 131$, match the exact optimum $z(16, 18; 3, 3) = 137$ of Wei and Davies, and sit $1$ below the best known values on $(13, 19)$, $(14, 19)$, and $(16, 19)$. Every construction is verified both by a zero-dependency Python brute-force checker and by a standalone, zero-import Lean~4 kernel certificate depending only on \texttt{propext}.
 \end{abstract}
 
 \section{Introduction}
 For positive integers $m, n, s, t$, the Zarankiewicz number $z(m, n; s, t)$ is the maximum number of ones in an $m \times n$ binary matrix $M \in \{0, 1\}^{m \times n}$ containing no $s \times t$ all-ones submatrix (equivalently, the maximum number of edges in a $K_{s,t}$-free subgraph of $K_{m,n}$). For $s = t = 3$, $M$ is $K_{3,3}$-free if and only if every triple of distinct rows shares at most $2$ common $1$-columns.
 
-In 2026, Bhan, Nobili, Langer, and Raghuraman (arXiv:2605.01120) used reinforced LLM evolutionary search to update the $z(m, n; 3, 3)$ lower-bound table, and Saurabh et~al.\ (arXiv:2608.26603) improved five entries: $z(13,19;3,3) \ge 118$, $z(14,19;3,3) \ge 126$, $z(16,18;3,3) \ge 136$, $z(14,20;3,3) \ge 126$, and $z(16,19;3,3) \ge 136$ (the last two via monotone padding). Separately, Wei (Zenodo \texttt{10.5281/zenodo.24553293}) and Davies (\url{https://hexagonmath.org/2611.01224v1}) determined exact square and near-square values through order $24$, including $z(16,18;3,3) = 137$.
+In 2026, Bhan, Nobili, Langer, and Raghuraman (arXiv:2605.01120) used reinforced LLM evolutionary search to update the $z(m, n; 3, 3)$ lower-bound table, and Saurabh (arXiv:2608.26603) improved five entries: $z(13,19;3,3) \ge 118$, $z(14,19;3,3) \ge 126$, $z(16,18;3,3) \ge 136$, $z(14,20;3,3) \ge 126$, and $z(16,19;3,3) \ge 136$ (the last two via monotone padding). Subsequently, Norris (Zenodo \texttt{10.5281/zenodo.22985557}, Sep 2026) and Amaro (\url{https://github.com/joaoamaro70/zarankiewicz}, Oct 2026) established $z(13,19;3,3) \ge 120$, $z(14,19;3,3) \ge 128$, $z(14,20;3,3) \ge 131$, and $z(16,19;3,3) \ge 142$. Separately, Wei (Zenodo \texttt{10.5281/zenodo.24553293}) and Davies (\url{https://hexagonmath.org/2611.01224v1}) determined exact square and near-square values including $z(16,18;3,3) = 137$ and $z(16,19;3,3) \le 143$.
 
 \section{Main Results}
 
@@ -44,18 +45,18 @@ z(16, 19; 3, 3) \ge 141.
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrr}
 \toprule
-Parameter & \texttt{2605.01120} & \texttt{2608.26603} & Wei/Davies & \textbf{This work} & Gain vs.\ \texttt{2608.26603} \\
+Parameter & \texttt{2605.01120} & Saurabh (\texttt{2608.26603}) & Norris/Amaro & \textbf{This work} \\
 \midrule
-$z(13, 19; 3, 3)$ & 114 & 118 & --- & \textbf{119} & $+1$ \\
-$z(14, 19; 3, 3)$ & 121 & 126 & --- & \textbf{127} & $+1$ \\
-$z(14, 20; 3, 3)$ & 125 & 126 & --- & \textbf{131} & $+5$ \\
-$z(16, 18; 3, 3)$ & 130 & 136 & 137 & \textbf{137} & $+1$ (matches exact) \\
-$z(16, 19; 3, 3)$ & 132 & 136 & --- & \textbf{141} & $+5$ \\
+$z(13, 19; 3, 3)$ & 114 & 118 & 120 (exact) & \textbf{119} \\
+$z(14, 19; 3, 3)$ & 121 & 126 & 128 (exact) & \textbf{127} \\
+$z(14, 20; 3, 3)$ & 125 & 126 & 131 & \textbf{131} (ties best known) \\
+$z(16, 18; 3, 3)$ & 130 & 136 & 137 (exact) & \textbf{137} (matches exact) \\
+$z(16, 19; 3, 3)$ & 132 & 136 & 142 (upper 143) & \textbf{141} \\
 \bottomrule
 \end{tabular}
-\caption{Summary of certified $z(m, n; 3, 3)$ lower bounds compared against 2026 literature.}
+\caption{Summary of Lean~4 kernel-certified $z(m, n; 3, 3)$ constructions compared against 2026 literature.}
 \end{table}
 
 \section{Search and Certification}

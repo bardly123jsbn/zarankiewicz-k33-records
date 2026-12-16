@@ -1,7 +1,7 @@
 {
-  "title": "Improved Lower Bounds for Rectangular Zarankiewicz Numbers z(m, n; 3, 3) with Lean 4 Kernel Certificates",
+  "title": "Lean 4 Kernel-Certified K_{3,3}-Free Constructions for Rectangular Zarankiewicz Numbers z(m, n; 3, 3)",
   "upload_type": "dataset",
-  "description": "Explicit K_{3,3}-free binary matrices establishing four new rectangular lower bounds for Zarankiewicz numbers—z(13,19;3,3) >= 119, z(14,19;3,3) >= 127, z(14,20;3,3) >= 131, and z(16,19;3,3) >= 141—improving the August 2026 bounds of arXiv:2608.26603 by +1, +1, +5, and +5 edges respectively, plus a Lean 4 kernel-certified witness matching the exact optimum z(16,18;3,3) = 137 of Wei and Davies. Includes zero-dependency Python checkers, standalone zero-import Lean 4 kernel certificates (decide +kernel, axiom propext only), search code, and research note.",
+  "description": "Five independently constructed, Lean 4 kernel-certified K_{3,3}-free binary matrices certifying z(13,19;3,3) >= 119, z(14,19;3,3) >= 127, z(14,20;3,3) >= 131 (tying the best known lower bound of Norris and Amaro), z(16,18;3,3) >= 137 (matching the exact optimum of Wei and Davies), and z(16,19;3,3) >= 141. Includes zero-dependency Python checkers, standalone zero-import Lean 4 kernel certificates (decide +kernel, axiom propext only), search code, and research note.",
   "creators": [
     {
       "name": "Ramos, Andrew"
@@ -30,6 +30,16 @@
     },
     {
       "identifier": "https://arxiv.org/abs/2608.26603",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.22985557",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/joaoamaro70/zarankiewicz",
       "relation": "cites",
       "scheme": "url"
     }
