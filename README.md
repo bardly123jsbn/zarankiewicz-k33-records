@@ -15,10 +15,10 @@ All five explicit matrices in this archive strictly beat the state-of-the-art lo
 | **$z(13, 19; 3, 3)$** | 114 | 118 | **119** | **+1** | `witnesses/zarankiewicz_z_13_19_3_3_119.json` |
 | **$z(14, 19; 3, 3)$** | 121 | 126 | **127** | **+1** | `witnesses/zarankiewicz_z_14_19_3_3_127.json` |
 | **$z(14, 20; 3, 3)$** | 125 | 126 | **131** | **+5** | `witnesses/zarankiewicz_z_14_20_3_3_131.json` |
-| **$z(16, 18; 3, 3)$** | 130 | 136 | **137** | **+1** | `witnesses/zarankiewicz_z_16_18_3_3_137.json` |
+| **$z(16, 18; 3, 3)$** | 130 | 136 | **137** *(exact optimum; independently matches Wei, Zenodo `24553293` & Davies, `hexagonmath.org/2611.01224v1`)* | **+1** *(vs. `2608.26603`)* | `witnesses/zarankiewicz_z_16_18_3_3_137.json` |
 | **$z(16, 19; 3, 3)$** | 132 | 136 | **141** | **+5** | `witnesses/zarankiewicz_z_16_19_3_3_141.json` |
 
-*(Note: In `arXiv:2608.26603`, the bounds for $(14, 20)$ and $(16, 19)$ were obtained by monotone padding from $(14, 19)$ and $(16, 18)$; our explicit constructions surpass both by $+5$ edges each, and surpass the three non-padded records $(13, 19)$, $(14, 19)$, and $(16, 18)$ by $+1$ edge each.)*
+*(Note: In `arXiv:2608.26603`, the bounds for $(14, 20)$ and $(16, 19)$ were obtained by monotone padding from $(14, 19)$ and $(16, 18)$; our explicit constructions surpass both by $+5$ edges each, and surpass $(13, 19)$ and $(14, 19)$ by $+1$ edge each. None of $(13, 19)$, $(14, 19)$, $(14, 20)$, or $(16, 19)$ appear in Jason Davies's `jasondavies/zarankiewicz-numbers` square/near-square table. Our $(16, 18)$ matrix independently reproduces the exact optimum $137$ of Wei and Davies with a Lean 4 kernel certificate.)*
 
 ## Contents
 
